@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>وصال 🌹</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Tahoma,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#fff4f8,#f2edff);
+  color:#493841;
+}
+.card{
+  width:min(90%,430px);padding:32px 23px;text-align:center;
+  background:rgba(255,255,255,.92);border-radius:30px;
+  box-shadow:0 20px 65px rgba(80,35,70,.18);z-index:2;
+}
+.icon{font-size:60px;animation:float 2s ease-in-out infinite}
+h1{margin:8px 0;font-size:30px}
+p{line-height:1.9;color:#70636b}
+button{
+  border:0;border-radius:999px;padding:15px 28px;
+  color:#fff;font-size:18px;font-weight:bold;cursor:pointer;
+  background:linear-gradient(135deg,#ff6598,#9675ff);
+  box-shadow:0 10px 25px rgba(150,117,255,.3);
+}
+button:active{transform:scale(.94)}
+
+#roseScreen{
+  position:fixed;inset:0;z-index:20;
+  display:none;overflow:hidden;
+  background:#8d102d;
+}
+#roseField{
+  position:absolute;inset:-8%;
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  grid-auto-rows:18vh;
+  gap:0;
+  transform:scale(1.12);
+}
+.rose{
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(55px,13vw,120px);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));
+  animation:sway 2.8s ease-in-out infinite;
+  user-select:none;
+}
+.rose:nth-child(3n){animation-delay:-.7s}
+.rose:nth-child(4n){animation-delay:-1.4s}
+#petals{position:absolute;inset:0}
+.petal{
+  position:absolute;top:-10vh;font-size:clamp(20px,5vw,45px);
+  animation:fall linear forwards;opacity:.95;
+}
+#roseDim{
+  position:absolute;inset:0;
+  background:radial-gradient(circle,rgba(255,120,160,.08),rgba(30,0,10,.3));
+}
+#lastButton{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  z-index:5;display:none;
+  background:rgba(255,91,137,.95);
+  border:2px solid rgba(255,255,255,.8);
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+  white-space:nowrap;
+}
+#lastMessage{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  z-index:6;width:min(88%,430px);
+  display:none;text-align:center;
+  padding:25px 20px;border-radius:25px;
+  background:rgba(255,245,248,.95);
+  box-shadow:0 15px 50px rgba(0,0,0,.3);
+  color:#6c344d;font-size:21px;font-weight:bold;line-height:1.9;
+}
+#closeText{font-size:14px;color:#8b6676;font-weight:normal;margin-top:8px}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}
+@keyframes fall{to{transform:translateY(120vh) translateX(var(--x)) rotate(700deg);opacity:0}}
+@keyframes show{from{opacity:0;transform:translate(-50%,-50%) scale(.75)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+</style>
+</head>
+<body>
+
+<div class="card" id="intro">
+  <div class="icon">🌷</div>
+  <h1>وصال… 👀</h1>
+  <p>عندي ليكي مهمة صغيرة جدًا.<br>بس لازم تضغطي عشان تعرفيها 😌❤️</p>
+  <button onclick="start()">اضغطي هنا 🎁</button>
+</div>
+
+<div id="roseScreen">
+  <div id="roseField"></div>
+  <div id="petals"></div>
+  <div id="roseDim"></div>
+
+  <button id="lastButton" onclick="lastSurprise()">آخر مفاجأة 👀</button>
+
+  <div id="lastMessage">
+    خلاص كفاية ورد بقى 😂❤️<br>
+    بس أتمنى تكوني ابتسمتي ولو شوية.
+    <div id="closeText">🌹 المهمة تمت بنجاح 🌹</div>
+  </div>
+</div>
+
+<script>
+const flowers=["🌹","🌹","🌹","🌷","🌹","🌸","🌹","🌺","🌹","🌷","🌹"];
+const field=document.getElementById("roseField");
+
+for(let i=0;i<70;i++){
+  const r=document.createElement("div");
+  r.className="rose";
+  r.textContent=flowers[i%flowers.length];
+  field.appendChild(r);
+}
+
+function petals(){
+  const box=document.getElementById("petals");
+  for(let i=0;i<90;i++){
+    const p=document.createElement("div");
+    p.className="petal";
+    p.textContent=["🌹","🌸","🌷","❤️"][i%4];
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(3+Math.random()*4)+"s";
+    p.style.animationDelay=(Math.random()*2)+"s";
+    p.style.setProperty("--x",(Math.random()*240-120)+"px");
+    box.appendChild(p);
+    setTimeout(()=>p.remove(),7500);
+  }
+}
+
+function start(){
+  document.getElementById("intro").style.display="none";
+  const screen=document.getElementById("roseScreen");
+  screen.style.display="block";
+  petals();
+
+  // الورد يفضل مالي الشاشة الأول
+  setTimeout(()=>{
+    const b=document.getElementById("lastButton");
+    b.style.display="block";
+    b.style.animation="show .7s ease forwards";
+  },4300);
+}
+
+function lastSurprise(){
+  document.getElementById("lastButton").style.display="none";
+  const msg=document.getElementById("lastMessage");
+  msg.style.display="block";
+  msg.style.animation="show .7s ease forwards";
+  petals();
+}
+</script>
+</body>
+</html>
